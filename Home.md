@@ -4,6 +4,34 @@ A light weight JavaFX (21) forms framework based on the MVVM UI architecture pat
 View Models maintain the state of a view (Form). In principle view models should contain a controller's presentation logic. 
 This allows the developer to test the presentation logic without having to wire up a JavaFX controller during runtime.
 
+## Quick Start
+To use Cognitive in your project be sure to get install Java 21+. The library depends on JavaFX 21+
+
+*Gradle:*
+```gradle
+implementation 'org.carlfx:cognitive:1.0.0'
+```
+
+*Maven:*
+```xml
+<dependency>
+    <groupId>org.carlfx</groupId>
+    <artifactId>cognitive</artifactId>
+    <version>1.0.0</version>
+</dependency>
+```
+
+Project using Java Modules (JPMS) will want to do the following in the consuming module:
+```java
+
+requires org.carlfx.cognitive;
+
+// open for FXML loaders
+opens com.mycompany.myproject.controller to javafx.fxml, org.carlfx.cognitive;
+
+```
+As You can see the opens is to allow FXML and Controller code to provide UI controls and view models to be injected.
+
 # Introduction
 Software developers creating form based applications will inevitably stumble across the single most important UI architectural design pattern [Model View Controller](http://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller) or **MVC** in short. This concept has paved the way for many frameworks which provide a good (acceptable) [separation of concerns.](http://en.wikipedia.org/wiki/Separation_of_concerns)
 
