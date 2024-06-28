@@ -264,8 +264,8 @@ The correct thing to do is obtain the view model's model values by calling the f
 
 ```java
 if (personVm.hasErrorMsgs()) {
-        return;
-        }
+   return;
+}
 // Valid!
 // Obtain valid values from the view model.
 String validFirstName = personVm.getValue(FIRST_NAME); // You should not use personVm.getPropertyValue(FIRST_NAME);
