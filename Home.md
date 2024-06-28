@@ -14,7 +14,7 @@ To see the demo's code see [Form demo](https://github.com/carldea/cognitive/tree
 
 *Gradle:*
 ```gradle
-implementation 'org.carlfx:cognitive:1.0.0'
+implementation 'org.carlfx:cognitive:1.1.0'
 ```
 
 *Maven:*
@@ -22,7 +22,7 @@ implementation 'org.carlfx:cognitive:1.0.0'
 <dependency>
     <groupId>org.carlfx</groupId>
     <artifactId>cognitive</artifactId>
-    <version>1.0.0</version>
+    <version>1.1.0</version>
 </dependency>
 ```
 
