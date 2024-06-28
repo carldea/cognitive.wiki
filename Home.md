@@ -1,8 +1,10 @@
+🚧 Work in progress 🚧 
 # Cognitive
-A light weight JavaFX (21) forms framework based on the MVVM UI architecture pattern.
+A lightweight JavaFX (21) forms a framework based on the MVVM UI architecture pattern.
 
-View Models maintain the state of a view (Form). In principle view models should contain a controller's presentation logic. 
-This allows the developer to test the presentation logic without having to wire up a JavaFX controller during runtime.
+View Models maintain the state of a view (Form). In principle, view models should contain a controller's presentation logic. 
+This
+MVVM allows the developer to test the presentation logic without having to wire up a JavaFX controller during runtime.
 
 ## Quick Start
 To use Cognitive in your project be sure to get install Java 21+. The library depends on JavaFX 21+
@@ -42,42 +44,48 @@ The bottom-line issue are UI components, model (data) and presentation logic are
 
 **So, what is a solution?**
 
-You guessed it! The **MVVM** architecture pattern.
+You guessed it! The **MVVM** UI architecture pattern.
 
 ## What is MVVM?
 
-MVVM is an architectural pattern that isolates the business logic/back-end data(Presentation Logic) from the view (UI code). It was designed to simplify user interfaces. According to Wikipedia the [MVVM](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93viewmodel) is a variation of [Martin Fowler](https://en.wikipedia.org/wiki/Martin_Fowler_(software_engineer))'s [Presentation Model design pattern](https://martinfowler.com/eaaDev/PresentationModel.html).
+MVVM is an architectural pattern that isolates the business logic/back-end data(Presentation Logic) from the view (UI code). It was designed to simplify user interfaces development. According to Wikipedia the [MVVM](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93viewmodel) is a variation of [Martin Fowler](https://en.wikipedia.org/wiki/Martin_Fowler_(software_engineer))'s perspective of the [Presentation Model design pattern](https://martinfowler.com/eaaDev/PresentationModel.html).
 
 Next, let's see how to apply the MVVM UI pattern to an existing JavaFX Application
 
 # Converting JavaFX MVC to the MVVM UI pattern
 
-JavaFX MVC (Model View Controller) has some drawbacks in terms of interactions between the UI and Model (domain model). One of the drawbacks are UI elements such as `Button`s and `TextField`s are bound to the View (FXML) and the state of a form. 
+Before showing you how to convert a JavaFX MVC structure let's compare to see the differences between MVC and the MVVM UI architecture patterns.
 
-Before showing you how to convert a JavaFX MVC structure let's compare the difference between MVC and MVVM UI architecture patterns.
 ## MVC (Model View Controller)
-Typically MVC used in Java Swing or JavaFX UI Forms. JavaFX is MVC-based and also allows developers to often follow the [Supervising Controller Pattern](https://martinfowler.com/eaaDev/SupervisingPresenter.html). An excerpt describing the controller's ability to manipulate the view with more complex view logic: 
+Typically MVC is used in Java Swing or JavaFX UI form type apps. 
+
+JavaFX is MVC-based where developers will often follow the [Supervising Controller Pattern](https://martinfowler.com/eaaDev/SupervisingPresenter.html). An excerpt describing the controller's ability to manipulate the view with more complex view logic: 
 
 > "Supervising Controller uses a controller both to handle input response but also to manipulate the view to handle more complex view logic. It leaves simple view behavior to the declarative system, intervening only when effects are needed that are beyond what can be achieved declaratively."
 
-In the case of JavaFX the declarative part would be FXML (XML representing the View). JavaFX also has the ability to bind ([Properties API](https://dev.java/learn/javafx/properties/)) UI controls and listeners to be able to synchronize the model data. While it is convenient to do this inside a controller(Presenter) class the code will be tightly coupled with respect to presentation logic, (complex) view logic and (possibly) business logic making code difficult to maintain, debug and test. Especially when many UI controls are live (dependency injected) during runtime. e.g. `@FXML` annotated UI controls inside of controller classes.
+In the case of JavaFX, the declarative part would be FXML & CSS (XML representing the View). 
+
+JavaFX also has the ability to bind ([Properties API](https://dev.java/learn/javafx/properties/)) UI controls and listeners to be able to synchronize the model data. While it is convenient to do this inside of a controller(Presenter) class the code will be tightly coupled with respect to presentation logic, (complex) view logic and (possibly) business logic making code difficult to maintain, debug and test. This is especially true when many UI controls are **realized** (dependency injected) during runtime. e.g. `@FXML` annotated UI controls inside of controller classes.
 
 ![mvc-ui-pattern](https://github.com/carldea/cognitive/assets/1594624/b8d811a2-cab6-4ac4-aa0e-5778a03e0d0b)
 
-Now, let's take a look at the MVVM pattern.
+Now, let's take a look at the MVVM pattern and how it differs.
 
 ## MVVM (Model View ViewModel)
 The MVVM UI pattern is a variation of the [Presentation Model Pattern](https://martinfowler.com/eaaDev/PresentationModel.html). Both MVVM and Presentation Model pattern both achieve the separation of the **View** and the **Model**. An excerpt from Martin Fowler's section on **When to use it?**
 > "Presentation Model allows you to write logic that is completely independent of the views used for display. You also do not need to rely on the view to store state."
 
-What's important is state is stored in the ViewModel. Later, we'll look at an example of binding data between the View and ViewModel to synchronize data. 
+What's is important is the state is managed by the `ViewModel`. Later, we'll look at an example of how to bind data between the View and ViewModel to synchronize model data. 
 
-The following shows MVVM as View ViewModel and Model:
+The following is how MVVM is normally depected:
 ![mvvm-ui-pattern](https://github.com/carldea/cognitive/assets/1594624/6e290bc4-2b5e-475f-991f-291b196e207f)
 
-Above you will notice the model will not update the view layer. The main advantage is being able to test presentation logic separately from the UI and JavaFX Controller class.
+As you will notice the **model** will not update the view layer. Here is the main difference between MVVM & MVC. 
+
+The main advantage is being able to test **presentation logic** separately from the UI form and its associated JavaFX Controller class.
 
 Now that you've seen the pros and cons between MVC and MVVM how do we conceptually convert a JavaFX MVC UI form into the MVVM pattern?
+
 **Hint:**  Refactor (pull out) presentation logic and business logic away from JavaFX controllers into ViewModels or Model (services).
 
 ## Converting a JavaFX MVC Form UI using the MVVM pattern
@@ -87,9 +95,9 @@ Cognitive enables you to refactor at your own pace. As you get comfortable you'l
 ![javafx-mvvm-ui-pattern](https://github.com/carldea/cognitive/assets/1594624/aa922411-e4fb-456a-93bc-6f8c7a333ad7)
 
 
-As shown above you can treat the JavaFX FXML & Controller class as the **View** and the Model remains the same. The only difference is the ViewModels will contain much of the state of the UI and its presentation logic. The objective is to have the view be stupid. 
+As shown above you can treat the JavaFX FXML & Controller class as the **View** and the Model will remain the same. The only difference is the ViewModels will contain much of the state of the UI form and presentation logic. The objective is to make the view very stupid. 
 
-Let's look at a comparison between a regular controller code to mimic a save operation.
+Now that you know conceptually let's look at a code example an MVC style controller having a save operation.
 
 ### This is a typical controller without the use of a view model.
 Below is an example of how a UI form is about to save data.
