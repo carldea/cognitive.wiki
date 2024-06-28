@@ -157,7 +157,7 @@ final String FIRST_NAME = "firstName";
 TextField firstNameTextField = new TextField();
 
 // Create a 
-SimpleViewModel personVm = new SimpleViewModel()
+var personVm = new SimpleViewModel()
         .addProperty(FIRST_NAME, "");
 
 // Bidirectional bind of the first name property and text field's text property.
@@ -195,7 +195,7 @@ final String THING = "thing";
 final String MPG = "mpg";
 final String CUSTOM_PROP = "customProp";
 
-ValidationViewModel personVm = new ValidationViewModel()
+var personVm = new ValidationViewModel()
         .addProperty(FIRST_NAME, "")
         .addValidator(FIRST_NAME, "First Name", (ReadOnlyStringProperty prop, ViewModel vm) -> {
             if (prop.isEmpty().get()) {
