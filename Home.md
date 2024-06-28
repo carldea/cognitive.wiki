@@ -225,10 +225,9 @@ personVm.validate();
 
 if (personVm.hasErrors()) {
         for (ValidationMessage vMsg : personVm.getValidationMessages()) {
-        vMsg.interpolate(personVm);
-        System.out.println("msg Type: %s errorcode: %s, msg: %s".formatted(vMsg.messageType(), vMsg.errorCode(), vMsg.interpolate(personVm)) );
+           System.out.println("msg Type: %s errorcode: %s, msg: %s".formatted(vMsg.messageType(), vMsg.errorCode(), vMsg.interpolate(personVm)) );
         }
-        }
+}
 
 ```
 Output:
