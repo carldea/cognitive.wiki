@@ -154,7 +154,7 @@ To bind properties do the following:
 final String FIRST_NAME = "firstName";
 
 // A text field
-TextField firstNameTextField = new TextField();
+var firstNameTextField = new TextField();
 
 // Create a 
 var personVm = new SimpleViewModel()
@@ -242,11 +242,11 @@ Above you'll notice the first name field is required and must be more than 3 cha
 
 As each validation message contains a property of the field in question the code can create decorators or badges affixed on a UI control to allow the user to see the error or warning.
 ```java
- ValidationMessage vMsg = ...;
+ValidationMessage vMsg = ...;
 Label firstNameError = ...;
-        if (FIRST_NAME.equals(vMsg.propertyName())) {
-        firstNameError.setText(vMsg.message());
-        }
+if (FIRST_NAME.equals(vMsg.propertyName())) {
+   firstNameError.setText(vMsg.message());
+}
 
 ```
 Now let's fix the validation issues but instead of calling `validate()` you should call `save()`. A `ValidatationViewModel` overrides the `SimpleViewModel`'s `save()` method.
