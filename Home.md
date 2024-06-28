@@ -93,9 +93,9 @@ Now that you've seen the pros and cons between MVC and MVVM how do we conceptual
 **Hint:**  Refactor (pull out) presentation logic and business logic away from JavaFX controllers into ViewModels or Model (services).
 
 ## Converting a JavaFX MVC Form UI using the MVVM pattern
-Below is a conceptual way to think of JavaFX using the MVVM UI pattern. The gist resembles the [PassiveScreen View Pattern](https://martinfowler.com/eaaDev/PassiveScreen.html).
+Below is a conceptual way to think of JavaFX using the MVVM UI pattern. 
 
-Cognitive enables you to refactor at your own pace. As you get comfortable, you'll notice that JavaFX controller classes contain less code.
+Cognitive is an un-opinionated library that let's you to refactor things at your own pace. As you get comfortable, you'll notice that JavaFX controller classes contain less code where presentation logic is move off to the ViewModels.
 ![javafx-mvvm-ui-pattern](https://github.com/carldea/cognitive/assets/1594624/aa922411-e4fb-456a-93bc-6f8c7a333ad7)
 
 
