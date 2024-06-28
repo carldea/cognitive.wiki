@@ -224,9 +224,9 @@ ValidationViewModel personVm = new ValidationViewModel()
 personVm.validate();
 
 if (personVm.hasErrors()) {
-        for (ValidationMessage vMsg : personVm.getValidationMessages()) {
-           System.out.println("msg Type: %s errorcode: %s, msg: %s".formatted(vMsg.messageType(), vMsg.errorCode(), vMsg.interpolate(personVm)) );
-        }
+   for (ValidationMessage vMsg : personVm.getValidationMessages()) {
+      System.out.println("msg Type: %s errorcode: %s, msg: %s".formatted(vMsg.messageType(), vMsg.errorCode(), vMsg.interpolate(personVm)) );
+   }
 }
 
 ```
