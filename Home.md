@@ -82,6 +82,7 @@ The MVVM UI pattern is a variation of the [Presentation Model Pattern](https://m
 What's important is that the `ViewModel` manages the state. Later, we'll look at how to bind data between the View and ViewModel to synchronize model data.
 
 The following is how MVVM is normally depected:
+
 ![mvvm-ui-pattern](https://github.com/carldea/cognitive/assets/1594624/6e290bc4-2b5e-475f-991f-291b196e207f)
 
 As you will notice, the **model** does not update the view layer, which he main difference between MVVM and MVC.
@@ -96,6 +97,7 @@ Now that you've seen the pros and cons between MVC and MVVM how do we conceptual
 Below is a conceptual way to think of JavaFX using the MVVM UI pattern. 
 
 Cognitive is an un-opinionated library that let's you to refactor things at your own pace. As you get comfortable, you'll notice that JavaFX controller classes contain less code where presentation logic is move off to the ViewModels.
+
 ![javafx-mvvm-ui-pattern](https://github.com/carldea/cognitive/assets/1594624/aa922411-e4fb-456a-93bc-6f8c7a333ad7)
 
 
