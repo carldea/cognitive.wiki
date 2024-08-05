@@ -2,7 +2,7 @@
 Please view the Wiki [here](https://github.com/carldea/cognitive/wiki)
 # What's new
 Updated 06/28/2024 1.1.0 PropertyIdentifier type objects to reference properties.
-Updated 08/05/2024 1.2.0 Validators allows multiple validation messages. 
+Updated 08/05/2024 1.2.0 Validators allows multiple validation messages.
 
 # Cognitive
 A lightweight JavaFX (21) forms a framework based on the MVVM UI architecture pattern.
@@ -17,7 +17,7 @@ To see the demo's code see [Form demo](https://github.com/carldea/cognitive/tree
 
 *Gradle:*
 ```gradle
-implementation 'org.carlfx:cognitive:1.1.0'
+implementation 'org.carlfx:cognitive:1.2.0'
 ```
 
 *Maven:*
@@ -25,7 +25,7 @@ implementation 'org.carlfx:cognitive:1.1.0'
 <dependency>
     <groupId>org.carlfx</groupId>
     <artifactId>cognitive</artifactId>
-    <version>1.1.0</version>
+    <version>1.2.0</version>
 </dependency>
 ```
 
@@ -70,7 +70,7 @@ JavaFX is MVC-based, where developers often follow the [Supervising Controller P
 
 In the case of JavaFX, the declarative part would be FXML & CSS (XML representing the View).
 
-JavaFX can also bind ([Properties API](https://dev.java/learn/javafx/properties/)) UI controls and listeners to synchronize the model data. While it is convenient to do this inside a controller(Presenter) class, the code is tightly coupled regarding presentation logic, (complex) view logic, and (possibly) business logic, making code difficult to maintain, debug, and test. 
+JavaFX can also bind ([Properties API](https://dev.java/learn/javafx/properties/)) UI controls and listeners to synchronize the model data. While it is convenient to do this inside a controller(Presenter) class, the code is tightly coupled regarding presentation logic, (complex) view logic, and (possibly) business logic, making code difficult to maintain, debug, and test.
 
 It is difficult to test especially when many UI controls are realized (dependency injected) during runtime, such as `@FXML` annotated UI controls inside controller classes.
 
@@ -97,7 +97,7 @@ Now that you've seen the pros and cons between MVC and MVVM how do we conceptual
 **Hint:**  Refactor (pull out) presentation logic and business logic away from JavaFX controllers into ViewModels or Model (services).
 
 ## Converting a JavaFX MVC Form UI using the MVVM pattern
-Below is a conceptual way to think of JavaFX using the MVVM UI pattern. 
+Below is a conceptual way to think of JavaFX using the MVVM UI pattern.
 
 Cognitive is an un-opinionated library that let's you to refactor things at your own pace. As you get comfortable, you'll notice that JavaFX controller classes contain less code where presentation logic is move off to the ViewModels.
 
@@ -206,11 +206,15 @@ var personVm = new ValidationViewModel()
             }
             return VALID;
         })
-        .addValidator(FIRST_NAME, "First Name", (ReadOnlyStringProperty prop, ViewModel vm) -> {
+        // Adding multiple validation messages
+        .addValidator(FIRST_NAME, "First Name", (ReadOnlyStringProperty prop, ValidationResult validationResult, ViewModel viewModel) -> {
             if (prop.isEmpty().get() || prop.isNotEmpty().get() && prop.get().length() < 3) {
-                return new ValidationMessage(FIRST_NAME, MessageType.ERROR, "${%s} must be greater than 3 characters.".formatted(FIRST_NAME));
+                validationResult.error(FIRST_NAME, "${%s} must be greater than 3 characters.".formatted(FIRST_NAME));
             }
-            return VALID;
+            String firstChar = String.valueOf(prop.get().charAt(0));
+            if (firstChar.equals(firstChar.toLowerCase())) {
+                validationResult.error(FIRST_NAME, "${%s} first character must be upper case.".formatted(FIRST_NAME));
+            }
         })
         .addProperty(PHONE, "111-1111111")
         .addValidator(PHONE, "Phone Number", (ReadOnlyStringProperty prop, ViewModel vm) -> {
@@ -302,7 +306,7 @@ PersonController personController = personJFXNode.controller();
 ```
 ## Demo - Account Creation Form
 
-Here's a demo UI form without values. As a user types into fields, the **validator** for populating the form will update the submit button state. If any fields are not populated, the save button will be disabled. 
+Here's a demo UI form without values. As a user types into fields, the **validator** for populating the form will update the submit button state. If any fields are not populated, the save button will be disabled.
 
 When pressing the submit button the validation behavior occurs afterwards. To see the demo's code see [Form demo](https://github.com/carldea/cognitive/tree/main/src/test/java/org/carlfx/cognitive/test/demo)
 
@@ -328,7 +332,7 @@ Shown below is the new support for multiple validation messages using ConsumerVa
 
 <img width="594" alt="Screenshot 2024-08-05 at 2 37 32 PM" src="https://github.com/user-attachments/assets/63478b27-2d7c-4017-862d-fea2bef45b32">
 
-Above you will notice the first name field the user entered one lowercase 'f' character getting 2 validation messages. 
+Above you will notice the first name field the user entered one lowercase 'f' character getting 2 validation messages.
 To see how to add multiple validation messages shown below is a `StringConsumerValidator` for the first name field.
 
 ```java
