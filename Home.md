@@ -1,5 +1,8 @@
 🚧 Work in progress 🚧
 Please view the Wiki [here](https://github.com/carldea/cognitive/wiki)
+# What's new
+Updated 06/28/2024 1.1.0 PropertyIdentifier type objects to reference properties.
+Updated 08/05/2024 1.2.0 Validators allows multiple validation messages. 
 
 # Cognitive
 A lightweight JavaFX (21) forms a framework based on the MVVM UI architecture pattern.
@@ -313,7 +316,34 @@ When the submit is pressed show the overlay icons for each field with an error.
 
 <img width="595" alt="demo3" src="https://github.com/carldea/cognitive/assets/1594624/ced72d75-6681-4d42-a5c8-974ea70cab6f">
 
-A user with valid input.
+As you can see the user entered an initial character as an upper case 'F' only one error message alerts user that it must be 3 characters or more. With the new support of multiple error messages when using validator let show multiple messages related to the first name field.
+
+Here are the following requirements or validation rules for First Name:
+* Must not be blank
+* Must be greater than 3 characters
+* First character must be upper case
+
+Let's enter one lowercase character into the First Name field and click on submit to evaluate error messages.
+Shown below is the new support for multiple validation messages using ConsumerValidators.
+
+<img width="594" alt="Screenshot 2024-08-05 at 2 37 32 PM" src="https://github.com/user-attachments/assets/63478b27-2d7c-4017-862d-fea2bef45b32">
+
+Above you will notice the first name field the user entered one lowercase 'f' character getting 2 validation messages. 
+To see how to add multiple validation messages shown below is a `StringConsumerValidator` for the first name field.
+
+```java
+viewModel.addValidator(FIRST_NAME, "First Name", (ReadOnlyStringProperty prop, ValidationResult validationResult, ViewModel viewModel) -> {
+    if (prop.isEmpty().get() || prop.isNotEmpty().get() && prop.get().length() < 3) {
+            validationResult.error(FIRST_NAME, "${%s} must be greater than 3 characters.".formatted(FIRST_NAME));
+    }
+    String firstChar = String.valueOf(prop.get().charAt(0));
+    if (firstChar.equals(firstChar.toLowerCase())) {
+        validationResult.error(FIRST_NAME, "${%s} first character must be upper case.".formatted(FIRST_NAME));
+    }
+});
+```
+
+Now let's add correct data with valid input.
 
 <img width="488" alt="demo4" src="https://github.com/carldea/cognitive/assets/1594624/66c147a1-abc6-4ca7-b018-a4b6ba8b545c">
 
