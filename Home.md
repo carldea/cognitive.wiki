@@ -2,8 +2,8 @@
 Please view the Wiki [here](https://github.com/carldea/cognitive/wiki)
 # What's new
 - 1.2.0 08/05/2024 - Validators support multiple validation messages.
-- 1.1.0 06/28/2024 - PropertyIdentifier type objects to reference properties.
-- 1.0.0 05/30/2024 - Initial Release. FXMLMvvmLoader, SimpleViewModel, ValidationViewModel, Validators.
+- 1.1.0 06/28/2024 - `PropertyIdentifier` type objects to reference properties.
+- 1.0.0 05/30/2024 - Initial Release. `FXMLMvvmLoader`, `SimpleViewModel`, `ValidationViewModel`, `Validator`(s).
 
 # Cognitive
 A lightweight JavaFX (21) forms a framework based on the MVVM UI architecture pattern.
