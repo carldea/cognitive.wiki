@@ -1,6 +1,7 @@
 🚧 Work in progress 🚧
 Please view the Wiki [here](https://github.com/carldea/cognitive/wiki)
 # What's new
+- 1.3.0 09/04/2024 - Enums for property name lookups. Added SLF4J, JUnit5, began unit tests.
 - 1.2.0 08/05/2024 - Validators support multiple validation messages.
 - 1.1.0 06/28/2024 - `PropertyIdentifier` type objects to reference properties.
 - 1.0.0 05/30/2024 - Initial Release. `FXMLMvvmLoader`, `SimpleViewModel`, `ValidationViewModel`, `Validator`(s).
@@ -18,7 +19,7 @@ To see the demo's code see [Form demo](https://github.com/carldea/cognitive/tree
 
 *Gradle:*
 ```gradle
-implementation 'org.carlfx:cognitive:1.2.0'
+implementation 'org.carlfx:cognitive:1.3.0'
 ```
 
 *Maven:*
@@ -26,7 +27,7 @@ implementation 'org.carlfx:cognitive:1.2.0'
 <dependency>
     <groupId>org.carlfx</groupId>
     <artifactId>cognitive</artifactId>
-    <version>1.2.0</version>
+    <version>1.3.0</version>
 </dependency>
 ```
 
