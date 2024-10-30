@@ -10,12 +10,11 @@ Please view the Wiki [here](https://github.com/carldea/cognitive/wiki)
 # Cognitive
 A lightweight JavaFX (21+) forms framework based on the MVVM UI architecture pattern.
 
-View Models maintain the state of a view (Form) and, in principle, should contain a controller's presentation logic.
-This
+View Model(s) maintain the state of a view (Form) and, in principle, should contain a controller's presentation logic.
 MVVM allows the developer to test the presentation logic without having to wire up a JavaFX controller during runtime.
 
 ## Quick Start
-To use Cognitive in your project, download and install Java 21 JDK. The library depends on JavaFX 21+
+To use Cognitive in your project, download and install Java 21+ JDK. The library depends on JavaFX 21+
 To see the demo's code see [Form demo](https://github.com/carldea/cognitive/tree/main/src/test/java/org/carlfx/cognitive/test/demo)
 
 *Gradle:*
@@ -32,7 +31,7 @@ implementation 'org.carlfx:cognitive:1.4.0'
 </dependency>
 ```
 
-Project using Java Modules (JPMS) will want to do the following in the consuming module:
+A project using Java Modules (JPMS) will want to do the following in the consuming module:
 ```java
 
 requires org.carlfx.cognitive;
@@ -48,7 +47,7 @@ Software developers creating form based applications will inevitably stumble acr
 
 However, there are drawbacks to the MVC pattern (especially in JavaFX). One main drawback is that the controller layer can be difficult (if not impossible) to test. It is especially concerning when you are JavaFX developer who has worked with FXML and controller classes.
 
-The pattern will avoid coupling the UI components, model (data) and presentation logic within a controller class. Because UI components are available during runtime it difficult to test interactions (presentation logic) between the model layer and UI.
+The pattern helps avoid coupling UI components, models (data) and presentation logic within a controller class. Because UI components are available during runtime it is difficult to test interactions (presentation logic) between the model and UI layers.
 
 **So, what is a solution?**
 
