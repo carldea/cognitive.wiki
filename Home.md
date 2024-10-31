@@ -443,7 +443,7 @@ accountViewModel.validateOnChange(FIRST_NAME, (validationMessages) -> {
 ```
 Above you'll notice it clears the tooltip and error overlay, then it concatenates the error messages to be shown to the user.
 
-## Is Valid property. `ValidationViewModel`'s `invalidProperty()` method
+## The invalid property of a ValidationViewModel. `ValidationViewModel`'s `invalidProperty()` method
 The invalid property detects (true) when there are validation messages otherwise it is false. This is often used to validate the whole form and disabling or enabling a save button as shown below.
 
 ```java
@@ -455,13 +455,13 @@ Also, this gets set based on the following code:
 
 ```java
 // fields change fire a validation
-accountViewModel.doOnChange(()->{
-       accountViewModel.validate();
+accountViewModel.doOnChange(()-> {
+    accountViewModel.validate();
 }, FIRST_NAME, LAST_NAME, EMAIL);
 ```
 When validate is run, the error messages are collected (greater than zero) the invalid property gets set to true.
 
-## Determine if ValidationViewModel is valid 
+## The valid property of a ValidationViewModel  `ValidationViewModel`'s `validProperty()` method
 After a validation view model's `validate()` or `save()` method is called you can check if there are zero validation messages or not as shown below.
 
 ```java
