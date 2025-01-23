@@ -103,12 +103,12 @@ Now that you've seen the pros and cons between MVC and MVVM how do we conceptual
 ## Converting a JavaFX MVC Form UI using the MVVM pattern
 Below is a conceptual way to think of JavaFX using the MVVM UI pattern.
 
-Cognitive is an un-opinionated library that let's you to refactor things at your own pace. As you get comfortable, you'll notice that JavaFX controller classes contain less code where presentation logic is move off to the ViewModels.
+Cognitive is an un-opinionated library that lets you refactor things at your own pace. As you get comfortable, you'll notice that JavaFX controller classes contain less code as presentation logic is moved off to the ViewModels.
 
 ![javafx-mvvm-ui-pattern](https://github.com/carldea/cognitive/assets/1594624/aa922411-e4fb-456a-93bc-6f8c7a333ad7)
 
 
-As shown above, you can treat the JavaFX FXML & Controller class as the **View**, and the Model will remain the same. The only difference is that the ViewModels will contain much of the state of the UI form and presentation logic. The objective is to make the view very stupid.
+As shown above, you can treat the JavaFX FXML & Controller class as the **View**, and the Model will remain the same. The only difference is that the ViewModels will contain much of the state of the UI form and the presentation logic. The objective is to make the view very simple.
 
 Now that you know conceptually, let's look at a code example of an MVC-style controller with a save operation.
 
@@ -159,7 +159,7 @@ Above you can see there are 4 steps to using View Models:
 3. **Error Messages** - Check if there are any error messages if so, these can be applied to controls for user feedback.
 4. **Model Values** - Once you have **valid** values (model value layer) the code calls to view model's `.getValue()` method to return raw values.
    NOTE: Think of a view model with **two layers** a **Property Values** and **Model Values**. ValidationViewModel`'s save
-   Now that you see, much of the work uses view models instead of methods or UI code inside the controller class. The developer aims to remove state and presentation logic from the controller class.
+   Now you see that much of the work uses view models instead of methods or UI code inside the controller class. The developer aims to remove state and presentation logic from the controller class.
 
 Let's look at the two main implementations of the ViewModel interface SimpleViewModel and ValidationViewModel.
 
